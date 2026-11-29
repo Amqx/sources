@@ -1101,6 +1101,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "kenscans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "iken",
+]
+
+[[package]]
 name = "kewnscans"
 version = "0.1.0"
 dependencies = [
