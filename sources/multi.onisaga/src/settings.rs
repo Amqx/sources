@@ -1,60 +1,40 @@
 use aidoku::{
-    alloc::{String, Vec},
-    imports::{
-        defaults::defaults_get,
-        net::{TimeUnit, set_rate_limit},
-    },
+    alloc::{String, Vec, vec},
+    imports::defaults::defaults_get,
 };
 
-const LANGUAGES_KEY: &str = "languages";
-const RATE_LIMIT_KEY: &str = "rateLimit";
-const TYPE_KEY: &str = "type";
-const STATUS_KEY: &str = "status";
-const EXCLUDE_GENRES_KEY: &str = "excludeGenres";
+pub fn languages() -> Vec<String> {
+    defaults_get::<Vec<String>>("languages").unwrap_or_else(|| vec!["en".into()])
+}
 
-pub const LANGUAGES: [(&str, &str); 7] = [
-    ("en", "EN"),
-    ("fr", "FR"),
-    ("ja", "JA"),
-    ("pt-BR", "PT-BR"),
-    ("pt", "PT"),
-    ("es-419", "ES-LA"),
-    ("es", "ES"),
-];
+pub fn adult() -> bool {
+    defaults_get::<String>("contentRating").is_some_and(|rating| rating == "adult")
+}
 
-/// The languages to load chapters for, as `(aidoku code, site code)` pairs.
-pub fn languages() -> Vec<(&'static str, &'static str)> {
-    let selected = defaults_get::<Vec<String>>(LANGUAGES_KEY).unwrap_or_default();
-    if selected.is_empty() {
-        return LANGUAGES.to_vec();
-    }
-    LANGUAGES
-        .into_iter()
-        .filter(|(code, _)| selected.iter().any(|lang| lang == code))
+// Each choice adds to the one before, as on the site. There is no Content rating search filter
+// to override this: OniSaga only shows Mature and Explicit titles after its 18+ confirmation,
+// which this setting gives, so a filter could not reach them on its own.
+pub fn content_ratings() -> Vec<String> {
+    let count = match defaults_get::<String>("contentRating").as_deref() {
+        Some("safe") => 1,
+        Some("adult") => 4,
+        _ => 2,
+    };
+    ["safe", "suggestive", "mature", "explicit"][..count]
+        .iter()
+        .map(|&rating| rating.into())
         .collect()
 }
 
-/// Apply the user's request pacing.
-pub fn apply_rate_limit() {
-    let (permits, period) = match defaults_get::<String>(RATE_LIMIT_KEY).as_deref() {
-        Some("fast") => (2, 1),
-        Some("normal") => (1, 1),
-        _ => (1, 2),
-    };
-    set_rate_limit(permits, period, TimeUnit::Seconds);
+// None while every origin is chosen, so titles without one still show.
+pub fn origins() -> Option<Vec<String>> {
+    defaults_get::<Vec<String>>("origins").filter(|origins| origins.len() < 7)
 }
 
-/// The type ("platform") the browse listings are pinned to, if any.
-pub fn default_type() -> String {
-    defaults_get::<String>(TYPE_KEY).unwrap_or_default()
-}
-
-/// The publication status the browse listings are pinned to, if any.
-pub fn default_status() -> String {
-    defaults_get::<String>(STATUS_KEY).unwrap_or_default()
-}
-
-/// Genre ids to exclude from every browse and search request.
 pub fn excluded_genres() -> Vec<String> {
-    defaults_get::<Vec<String>>(EXCLUDE_GENRES_KEY).unwrap_or_default()
+    defaults_get::<Vec<String>>("excludedGenres").unwrap_or_default()
+}
+
+pub fn deduplicate_chapters() -> bool {
+    defaults_get::<bool>("deduplicateChapters").unwrap_or(false)
 }

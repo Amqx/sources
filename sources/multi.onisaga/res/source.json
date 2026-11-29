@@ -2,28 +2,58 @@
 	"info": {
 		"id": "multi.onisaga",
 		"name": "OniSaga",
-		"version": 1,
+		"version": 2,
 		"url": "https://onisaga.com",
 		"contentRating": 1,
 		"languages": [
 			"en",
-			"fr",
-			"ja",
-			"pt-BR",
-			"pt",
+			"ar",
+			"bg",
+			"bn",
+			"de",
+			"es",
 			"es-419",
-			"es"
+			"fa",
+			"fr",
+			"hu",
+			"id",
+			"it",
+			"ja",
+			"ko",
+			"pl",
+			"pt",
+			"pt-BR",
+			"ru",
+			"th",
+			"tr",
+			"uk",
+			"vi",
+			"zh",
+			"zh-Hant"
 		],
 		"minAppVersion": "0.9"
 	},
+	"config": {
+		"supportsAuthorSearch": true,
+		"supportsArtistSearch": true,
+		"supportsTagSearch": true
+	},
 	"listings": [
 		{
-			"id": "popular",
-			"name": "Popular"
+			"id": "updated",
+			"name": "Latest Update"
 		},
 		{
-			"id": "latest",
-			"name": "Latest"
+			"id": "new",
+			"name": "New on Site"
+		},
+		{
+			"id": "finished",
+			"name": "Finished Series"
+		},
+		{
+			"id": "published",
+			"name": "First Published"
 		}
 	]
 }
