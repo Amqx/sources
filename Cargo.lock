@@ -1904,6 +1904,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "okutoon"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "olympusscanlation"
 version = "0.1.0"
 dependencies = [
