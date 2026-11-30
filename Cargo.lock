@@ -232,6 +232,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bluesolo"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "pizzareader",
+]
+
+[[package]]
 name = "boylove"
 version = "0.1.0"
 dependencies = [
@@ -821,6 +830,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "gtothegreatsite"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "pizzareader",
+]
+
+[[package]]
 name = "guya"
 version = "0.1.0"
 dependencies = [
@@ -1279,6 +1297,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "lupiteam"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "pizzareader",
+]
+
+[[package]]
 name = "madara"
 version = "0.1.0"
 dependencies = [
@@ -1376,6 +1403,15 @@ dependencies = [
  "aidoku-test",
  "regex",
  "spin 0.12.3",
+]
+
+[[package]]
+name = "mangacorporation"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "pizzareader",
 ]
 
 [[package]]
@@ -1949,6 +1985,15 @@ name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+
+[[package]]
+name = "phoenixscans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "pizzareader",
+]
 
 [[package]]
 name = "picacomic"
