@@ -340,17 +340,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cmanga"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "jiff",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "cmov"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -712,15 +701,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "firescans"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "madara",
-]
-
-[[package]]
 name = "flamecomics"
 version = "0.1.0"
 dependencies = [
@@ -753,15 +733,6 @@ name = "foldhash"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
-
-[[package]]
-name = "foxtruyen"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "wpcomics",
-]
 
 [[package]]
 name = "freewebnovel"
@@ -828,15 +799,6 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "madara",
-]
-
-[[package]]
-name = "grimscans"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "keyoapp",
 ]
 
 [[package]]
@@ -1182,15 +1144,6 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "serde_json",
-]
-
-[[package]]
-name = "komiksin"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "mangathemesia",
 ]
 
 [[package]]
@@ -1630,15 +1583,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mangasect"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "liliana",
-]
-
-[[package]]
 name = "mangasusu"
 version = "0.1.0"
 dependencies = [
@@ -1679,15 +1623,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mangatx"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "mangathemesia",
-]
-
-[[package]]
 name = "mangaworld"
 version = "0.1.0"
 dependencies = [
@@ -1711,15 +1646,6 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "mangaworld_template",
-]
-
-[[package]]
-name = "manhuagold"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "liliana",
 ]
 
 [[package]]
@@ -2066,16 +1992,6 @@ dependencies = [
  "embedded-io 0.6.1",
  "heapless",
  "serde",
-]
-
-[[package]]
-name = "prettyfrank"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "mangathemesia",
- "serde_json",
 ]
 
 [[package]]
@@ -2757,15 +2673,6 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "madara",
-]
-
-[[package]]
-name = "truyen3q"
-version = "0.1.0"
-dependencies = [
- "aidoku",
- "aidoku-test",
- "wpcomics",
 ]
 
 [[package]]
