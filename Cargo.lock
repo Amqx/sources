@@ -2218,6 +2218,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rncalation"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "serde_json",
+]
+
+[[package]]
 name = "rokaricomics"
 version = "0.1.0"
 dependencies = [
