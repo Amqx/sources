@@ -1096,7 +1096,7 @@ version = "0.1.0"
 dependencies = [
  "aidoku",
  "aidoku-test",
- "iken",
+ "obsidian",
 ]
 
 [[package]]
@@ -1876,6 +1876,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "obsidian"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "okutoon"
 version = "0.1.0"
 dependencies = [
@@ -2195,6 +2205,15 @@ dependencies = [
  "aidoku-test",
  "jiff",
  "serde",
+]
+
+[[package]]
+name = "renascans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "obsidian",
 ]
 
 [[package]]

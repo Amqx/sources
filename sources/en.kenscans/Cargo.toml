@@ -8,7 +8,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 aidoku.workspace = true
-iken.workspace = true
+obsidian.workspace = true
 
 [dev-dependencies]
 aidoku = { workspace = true, features = ["test"] }
