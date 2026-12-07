@@ -2,10 +2,12 @@
 	"info": {
 		"id": "en.toonily",
 		"name": "Toonily",
-		"version": 10,
+		"version": 11,
 		"url": "https://toonily.com",
 		"contentRating": 2,
-		"languages": ["en"],
+		"languages": [
+			"en"
+		],
 		"minAppVersion": "0.9"
 	},
 	"config": {

@@ -267,6 +267,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bunmanga"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "byteorder"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -352,6 +361,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
 dependencies = [
  "thiserror",
+]
+
+[[package]]
+name = "cocomic"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "base64",
+ "madara",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -793,6 +814,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "gourmetscans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "grabberzone"
 version = "0.1.0"
 dependencies = [
@@ -1165,6 +1195,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ksgroupscans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "lagoonscans"
 version = "0.1.0"
 dependencies = [
@@ -1420,6 +1459,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "mangafree"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "mangago"
 version = "0.1.0"
 dependencies = [
@@ -1485,6 +1533,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "mangamaniacs"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "mangamura"
 version = "0.1.0"
 dependencies = [
@@ -1519,6 +1576,15 @@ dependencies = [
  "aidoku-test",
  "base64",
  "serde_json",
+]
+
+[[package]]
+name = "mangaowlio"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
 ]
 
 [[package]]
@@ -1575,6 +1641,15 @@ dependencies = [
 
 [[package]]
 name = "mangareadorg"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
+name = "mangasushi"
 version = "0.1.0"
 dependencies = [
  "aidoku",
@@ -1656,6 +1731,15 @@ dependencies = [
  "aidoku-test",
  "regex",
  "spin 0.12.3",
+]
+
+[[package]]
+name = "manhuanext"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
 ]
 
 [[package]]
@@ -2292,6 +2376,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
+name = "s2read"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "sanascans"
 version = "0.1.0"
 dependencies = [
@@ -2704,6 +2797,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "tritiniascans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "truyenqq"
 version = "0.1.0"
 dependencies = [
@@ -2949,6 +3051,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "zazamanga"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "zerobyw"
 version = "0.1.0"
 dependencies = [
@@ -2965,6 +3076,16 @@ dependencies = [
  "jiff",
  "serde",
  "wpcomics",
+]
+
+[[package]]
+name = "zinmanga"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+ "serde",
 ]
 
 [[package]]

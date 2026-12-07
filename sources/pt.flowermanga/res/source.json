@@ -2,10 +2,12 @@
 	"info": {
 		"id": "pt.flowermanga",
 		"name": "Flower Manga",
-		"version": 3,
-		"url": "https://flowermanga.net",
+		"version": 4,
+		"url": "https://flowermangas.net",
 		"contentRating": 1,
-		"languages": ["pt-BR"],
+		"languages": [
+			"pt-BR"
+		],
 		"minAppVersion": "0.9"
 	},
 	"config": {
