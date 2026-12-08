@@ -103,6 +103,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "artlapsa"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "keyoapp",
+]
+
+[[package]]
 name = "asmotoon"
 version = "0.1.0"
 dependencies = [
@@ -1146,6 +1155,7 @@ dependencies = [
  "aidoku-test",
  "base64",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1155,6 +1165,15 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "mangathemesia",
+]
+
+[[package]]
+name = "kitsunedawn"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "keyoapp",
 ]
 
 [[package]]
@@ -2312,6 +2331,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ritharscans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "keyoapp",
+]
+
+[[package]]
 name = "rizzfables"
 version = "0.1.0"
 dependencies = [
@@ -2992,6 +3020,15 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "jiff",
+]
+
+[[package]]
+name = "writerscans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "keyoapp",
 ]
 
 [[package]]
