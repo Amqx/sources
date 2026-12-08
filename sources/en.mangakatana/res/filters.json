@@ -1,10 +1,28 @@
 [
 	{
+		"type": "sort",
+		"id": "order",
+		"title": "Order by",
+		"canAscend": false,
+		"options": [
+			"Latest Update",
+			"New Manga",
+			"A-Z",
+			"Number of Chapters"
+		]
+	},
+	{
 		"type": "select",
 		"id": "search_by",
-		"title": "Text Search By",
-		"options": ["Title", "Author"],
-		"ids": ["book_name", "author"]
+		"title": "Search By",
+		"options": [
+			"Manga Name",
+			"Author"
+		],
+		"ids": [
+			"m_name",
+			"author"
+		]
 	},
 	{
 		"type": "multi-select",
@@ -13,12 +31,12 @@
 		"isGenre": true,
 		"canExclude": true,
 		"options": [
-			"4 koma",
+			"4 Koma",
 			"Action",
 			"Adult",
 			"Adventure",
 			"Artbook",
-			"Award winning",
+			"Award Winning",
 			"Comedy",
 			"Cooking",
 			"Doujinshi",
@@ -41,15 +59,15 @@
 			"Medical",
 			"Music",
 			"Mystery",
-			"One shot",
+			"One Shot",
 			"Overpowered MC",
 			"Psychological",
 			"Reincarnation",
 			"Romance",
 			"School Life",
-			"Sci-fi",
+			"Sci-Fi",
 			"Seinen",
-			"Sexual violence",
+			"Sexual Violence",
 			"Shota",
 			"Shoujo",
 			"Shoujo Ai",
@@ -57,7 +75,7 @@
 			"Shounen Ai",
 			"Slice of Life",
 			"Sports",
-			"Super power",
+			"Super Power",
 			"Supernatural",
 			"Survival",
 			"Time Travel",
@@ -124,31 +142,65 @@
 	{
 		"type": "select",
 		"id": "include_mode",
-		"title": "Genre Inclusion Mode",
-		"options": ["And", "Or"],
-		"ids": ["and", "or"]
-	},
-	{
-		"type": "sort",
-		"id": "order",
-		"title": "Sort By",
-		"canAscend": false,
-		"options": ["Latest update", "New manga", "A-Z", "Number of chapters"],
-		"default": {
-			"index": 0
-		}
+		"title": "Genre Inclusion",
+		"options": [
+			"AND (All Selected Genres)",
+			"OR (Any Selected Genres)"
+		],
+		"ids": [
+			"and",
+			"or"
+		]
 	},
 	{
 		"type": "select",
 		"id": "status",
 		"title": "Status",
-		"options": ["All", "Cancelled", "Ongoing", "Completed"],
-		"ids": ["", "0", "1", "2"]
+		"options": [
+			"All",
+			"Cancelled",
+			"Ongoing",
+			"Completed"
+		],
+		"ids": [
+			"",
+			"0",
+			"1",
+			"2"
+		]
 	},
 	{
-		"type": "text",
+		"type": "select",
 		"id": "chapters",
-		"title": "Minimum Chapters",
-		"placeholder": "Input -1 for only oneshots"
+		"title": "Chapters",
+		"options": [
+			"=1",
+			"1+",
+			"5+",
+			"10+",
+			"20+",
+			"30+",
+			"50+",
+			"100+",
+			"150+",
+			"200+"
+		],
+		"ids": [
+			"e1",
+			"1",
+			"5",
+			"10",
+			"20",
+			"30",
+			"50",
+			"100",
+			"150",
+			"200"
+		],
+		"default": "1"
+	},
+	{
+		"type": "note",
+		"text": "Text search only uses Search By; other filters apply when browsing without a search query."
 	}
 ]

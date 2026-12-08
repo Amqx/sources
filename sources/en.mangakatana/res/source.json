@@ -1,21 +1,27 @@
 {
-    "info": {
-        "id": "en.mangakatana",
-        "name": "MangaKatana",
-        "version": 1,
-        "url": "https://mangakatana.com",
-        "contentRating": 1,
-        "languages": ["en"],
-        "minAppVersion": "0.9"
-    },
-    "listings": [
-        {
-            "id": "latest",
-            "name": "Latest Updates"
-        },
-        {
-            "id": "popular",
-            "name": "Popular"
-        }
-    ]
+	"info": {
+		"id": "en.mangakatana",
+		"name": "MangaKatana",
+		"version": 4,
+		"url": "https://mangakatana.com",
+		"minAppVersion": "0.9",
+		"contentRating": 1,
+		"languages": [
+			"en"
+		]
+	},
+	"config": {
+		"supportsAuthorSearch": true,
+		"breakingChangeVersion": 4
+	},
+	"listings": [
+		{
+			"id": "latest",
+			"name": "Latest Updates"
+		},
+		{
+			"id": "new",
+			"name": "New Manga"
+		}
+	]
 }
