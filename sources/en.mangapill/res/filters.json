@@ -1,6 +1,29 @@
 [
 	{
 		"type": "select",
+		"id": "type",
+		"title": "Type",
+		"options": [
+			"All",
+			"Manga",
+			"Novel",
+			"One-Shot",
+			"Doujinshi",
+			"Manhua",
+			"OEL"
+		],
+		"ids": [
+			"",
+			"manga",
+			"novel",
+			"one-shot",
+			"doujinshi",
+			"manhua",
+			"oel"
+		]
+	},
+	{
+		"type": "select",
 		"id": "status",
 		"title": "Status",
 		"options": [
@@ -9,7 +32,7 @@
 			"Finished",
 			"On Hiatus",
 			"Discontinued",
-			"Not yet Published"
+			"Not Yet Published"
 		],
 		"ids": [
 			"",
@@ -21,35 +44,11 @@
 		]
 	},
 	{
-		"type": "select",
-		"id": "type",
-		"title": "Type",
-		"options": [
-			"All",
-			"Manga",
-			"Novel",
-			"One-Shot",
-			"Doujinshi",
-			"Manhwa",
-			"Manhua",
-			"Oel"
-		],
-		"ids": [
-			"",
-			"manga",
-			"novel",
-			"one-shot",
-			"doujinshi",
-			"manhwa",
-			"manhua",
-			"oel"
-		]
-	},
-	{
 		"type": "multi-select",
 		"id": "genre",
-		"title": "Genre",
+		"title": "Genres",
 		"isGenre": true,
+		"canExclude": false,
 		"options": [
 			"Action",
 			"Adventure",
@@ -57,14 +56,16 @@
 			"Comedy",
 			"Dementia",
 			"Demons",
+			"Doujinshi",
 			"Drama",
 			"Ecchi",
 			"Fantasy",
 			"Game",
+			"Gender Bender",
 			"Harem",
-			"Hentai",
 			"Historical",
 			"Horror",
+			"Isekai",
 			"Josei",
 			"Kids",
 			"Magic",
@@ -91,51 +92,7 @@
 			"Super Power",
 			"Supernatural",
 			"Thriller",
-			"Vampire",
-			"Yaoi",
-			"Yuri"
-		],
-		"ids": [
-			"Action",
-			"Adventure",
-			"Cars",
-			"Comedy",
-			"Dementia",
-			"Demons",
-			"Drama",
-			"Ecchi",
-			"Fantasy",
-			"Game",
-			"Harem",
-			"Hentai",
-			"Historical",
-			"Horror",
-			"Josei",
-			"Kids",
-			"Magic",
-			"Martial Arts",
-			"Mecha",
-			"Military",
-			"Music",
-			"Mystery",
-			"Parody",
-			"Police",
-			"Psychological",
-			"Romance",
-			"Samurai",
-			"School",
-			"Sci-Fi",
-			"Seinen",
-			"Shoujo",
-			"Shoujo Ai",
-			"Shounen",
-			"Shounen Ai",
-			"Slice of Life",
-			"Space",
-			"Sports",
-			"Super Power",
-			"Supernatural",
-			"Thriller",
+			"Tragedy",
 			"Vampire",
 			"Yaoi",
 			"Yuri"

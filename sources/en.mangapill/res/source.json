@@ -2,25 +2,22 @@
 	"info": {
 		"id": "en.mangapill",
 		"name": "MangaPill",
-		"version": 2,
+		"version": 3,
 		"url": "https://mangapill.com",
+		"minAppVersion": "0.9",
 		"contentRating": 1,
 		"languages": [
 			"en"
-		],
-		"minAppVersion": "0.9"
+		]
 	},
 	"listings": [
 		{
-			"id": "latest",
-			"name": "Latest Updates"
+			"id": "chapters",
+			"name": "Recent Chapters"
 		},
 		{
-			"id": "popular",
-			"name": "Popular"
+			"id": "new",
+			"name": "New Mangas"
 		}
-	],
-	"config": {
-		"hidesFiltersWhileSearching": true
-	}
+	]
 }
