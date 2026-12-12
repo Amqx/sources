@@ -2776,15 +2776,11 @@ dependencies = [
 name = "toonkotsu"
 version = "0.1.0"
 dependencies = [
- "aes",
  "aidoku",
  "aidoku-test",
  "base64",
- "ctr",
- "hmac",
  "serde",
  "serde_json",
- "sha2",
 ]
 
 [[package]]
