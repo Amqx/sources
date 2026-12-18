@@ -113,15 +113,10 @@ impl Source for MangaFire {
         qs.push(("page".into(), page.to_string().into()));
         qs.push(("limit".into(), "50".into()));
 
-        api_request("/titles", &mut qs)?
-            .header("Accept", "application/json")
-            .header("Referer", &format!("{BASE_URL}/"))
-            .send()?
-            .get_json::<ApiResponse<ApiManga>>()
-            .map(|response| MangaPageResult {
-                entries: response.items.into_iter().map(Manga::from).collect(),
-                has_next_page: response.meta.is_some_and(|meta| meta.has_next),
-            })
+        api_get::<ApiResponse<ApiManga>>("/titles", &qs).map(|response| MangaPageResult {
+            entries: response.data.into_iter().map(Manga::from).collect(),
+            has_next_page: response.meta.is_some_and(|meta| meta.has_more),
+        })
     }
 
     fn get_manga_update(
@@ -135,12 +130,8 @@ impl Source for MangaFire {
         }
 
         if needs_details {
-            let details = api_request(&format!("/titles/{}", manga.key), &mut [])?
-                .header("Accept", "application/json")
-                .header("Referer", &format!("{BASE_URL}/"))
-                .send()?
-                .get_json::<ApiDetailsResponse>()?
-                .data;
+            let details =
+                api_get::<ApiDetailsResponse>(&format!("/titles/{}", manga.key), &[])?.data;
 
             manga.title = details.title;
             manga.cover = details
@@ -194,29 +185,25 @@ impl Source for MangaFire {
             for lang in &languages {
                 let mut page = 1;
                 loop {
-                    let response = api_request(
+                    let response = api_get::<ApiResponse<ApiChapter>>(
                         &format!("/titles/{}/chapters", manga.key),
-                        &mut [
+                        &[
                             ("language".into(), lang.into()),
                             ("sort".into(), "number".into()),
                             ("order".into(), "desc".into()),
                             ("page".into(), page.to_string().into()),
                             ("limit".into(), "200".into()),
                         ],
-                    )?
-                    .header("Accept", "application/json")
-                    .header("Referer", &format!("{BASE_URL}/"))
-                    .send()?
-                    .get_json::<ApiResponse<ApiChapter>>()?;
+                    )?;
 
                     chapters.extend(
                         response
-                            .items
+                            .data
                             .into_iter()
                             .map(|chapter| chapter.into_chapter(&manga.key, lang)),
                     );
 
-                    if !response.meta.is_some_and(|meta| meta.has_next) {
+                    if !response.meta.is_some_and(|meta| meta.has_more) {
                         break;
                     }
                     page += 1;
@@ -233,12 +220,15 @@ impl Source for MangaFire {
     }
 
     fn get_page_list(&self, _manga: Manga, chapter: Chapter) -> Result<Vec<Page>> {
-        api_request(&format!("/chapters/{}", chapter.key), &mut [])?
-            .header("Accept", "application/json")
-            .header("Referer", &format!("{BASE_URL}/"))
-            .send()?
-            .get_json::<ApiPagesResponse>()
-            .map(|response| response.data.pages.into_iter().map(Page::from).collect())
+        api_get::<ApiPagesResponse>(&format!("/chapters/{}", chapter.key), &[]).map(|response| {
+            response
+                .data
+                .pages
+                .items
+                .into_iter()
+                .map(Page::from)
+                .collect()
+        })
     }
 }
 
