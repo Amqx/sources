@@ -516,6 +516,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "desirescans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "vinetheme",
+]
+
+[[package]]
 name = "desu"
 version = "0.1.0"
 dependencies = [
@@ -1946,6 +1955,17 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "serde",
+]
+
+[[package]]
+name = "noveldex"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "base64",
+ "serde",
+ "vinetheme",
 ]
 
 [[package]]

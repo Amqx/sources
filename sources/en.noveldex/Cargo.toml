@@ -1,0 +1,17 @@
+[package]
+name = "noveldex"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+aidoku.workspace = true
+base64.workspace = true
+serde = { workspace = true, features = ["derive"] }
+vinetheme.workspace = true
+
+[dev-dependencies]
+aidoku = { workspace = true, features = ["test"] }
+aidoku-test.workspace = true
