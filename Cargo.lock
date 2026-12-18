@@ -1358,6 +1358,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "madaradex"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
+]
+
+[[package]]
 name = "madarascans"
 version = "0.1.0"
 dependencies = [
@@ -1823,6 +1832,15 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "mangathemesia",
+]
+
+[[package]]
+name = "marmota"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "madara",
 ]
 
 [[package]]
