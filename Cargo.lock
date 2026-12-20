@@ -693,6 +693,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "essubmanhwa"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "serde",
+]
+
+[[package]]
 name = "eternalmangas"
 version = "0.1.0"
 dependencies = [
