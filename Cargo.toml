@@ -63,6 +63,7 @@ mmrcms = { path = "templates/mmrcms" }
 obsidian = { path = "templates/obsidian" }
 otakuovh = { path = "templates/otakuovh" }
 pizzareader = { path = "templates/pizzareader" }
+readnovelfull = { path = "templates/readnovelfull" }
 toonz = { path = "templates/toonz" }
 tukutema = { path = "templates/tukutema" }
 vinetheme = { path = "templates/vinetheme" }

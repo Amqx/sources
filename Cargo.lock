@@ -794,6 +794,7 @@ version = "0.1.0"
 dependencies = [
  "aidoku",
  "aidoku-test",
+ "readnovelfull",
 ]
 
 [[package]]
@@ -2023,6 +2024,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "novelfull"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "readnovelfull",
+]
+
+[[package]]
+name = "novelping"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "readnovelfull",
+]
+
+[[package]]
 name = "noyacg"
 version = "0.1.0"
 dependencies = [
@@ -2328,6 +2347,14 @@ dependencies = [
  "aidoku",
  "aidoku-test",
  "mmrcms",
+]
+
+[[package]]
+name = "readnovelfull"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
 ]
 
 [[package]]
