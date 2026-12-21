@@ -797,6 +797,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "freexcomic"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+]
+
+[[package]]
 name = "genztoons"
 version = "0.1.0"
 dependencies = [
