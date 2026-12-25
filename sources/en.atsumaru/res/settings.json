@@ -146,7 +146,7 @@
 	{
 		"type": "group",
 		"title": "Rankings",
-		"footer": "The period covered by Popularity, Most Bookmarked and Most Talked About on Discover and their listings. Search uses the site defaults.",
+		"footer": "The period covered by Popularity, Most Bookmarked and Most Talked About on Discover and their listings. Search has its own Timeframe filter.",
 		"items": [
 			{
 				"type": "select",

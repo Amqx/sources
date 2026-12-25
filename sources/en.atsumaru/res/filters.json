@@ -24,6 +24,24 @@
 		]
 	},
 	{
+		"type": "select",
+		"id": "timeframe",
+		"title": "Timeframe (Popularity, Most Bookmarked, Most Talked About)",
+		"hideFromHeader": true,
+		"options": [
+			"All Time",
+			"Today",
+			"This Week",
+			"This Month"
+		],
+		"ids": [
+			"all",
+			"daily",
+			"weekly",
+			"monthly"
+		]
+	},
+	{
 		"type": "multi-select",
 		"id": "genre",
 		"title": "Genres",

@@ -89,6 +89,7 @@ impl Source for Atsumaru {
                 },
                 FilterValue::Select { id, value } => match id.as_str() {
                     "genre_match" => search.any_genre = value == "any",
+                    "timeframe" => search.timeframe = Some(value),
                     "genre" => tapped.push(value),
                     _ => {}
                 },

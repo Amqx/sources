@@ -15,8 +15,8 @@ use serde::de::DeserializeOwned;
 pub const BASE_URL: &str = "https://atsu.moe";
 pub const API_URL: &str = "https://atsu.moe/api";
 pub const CDN_URL: &str = "https://cdn.atsu.moe/static";
-// The official Android app's API identity; the site answers 403 to a user agent containing "Aidoku".
-pub const USER_AGENT: &str = "AtsuAndroid/1.0.61 (Google Pixel 9; Android 16)";
+// The site answers 403 to a user agent containing "Aidoku".
+pub const USER_AGENT: &str = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const PAGE_SIZE: i32 = 40;
 pub const FEED_PAGE_SIZE: i32 = 24;
 
@@ -48,6 +48,7 @@ pub const RANKED: [&str; 3] = ["popular", "mostBookmarked", "mostTalkedAbout"];
 const RANDOM: usize = SORTS.len() + FEEDS.len();
 const POPULARITY: usize = 0;
 const TOP_RATED: usize = 5;
+const ALL_TIME: &str = "all";
 
 pub fn request(url: &str) -> Result<Request> {
     Ok(Request::get(url)?
@@ -94,6 +95,15 @@ fn excluded_rating_genres(ratings: &[String]) -> Vec<&'static str> {
     genres
 }
 
+// The index renamed "Manwha" to "Manhwa"; saved preferences keep the old spelling.
+fn index_types<'a>(types: &[&'a str]) -> Vec<&'a str> {
+    let mut names = types.to_vec();
+    if names.contains(&"Manwha") {
+        names.push("Manhwa");
+    }
+    names
+}
+
 fn split_types(types: &[String]) -> (Vec<&str>, bool) {
     let comics = types
         .iter()
@@ -133,6 +143,7 @@ pub struct SearchParams {
     pub years: (Option<f32>, Option<f32>),
     pub chapters: (Option<f32>, Option<f32>),
     pub official: bool,
+    pub timeframe: Option<String>,
 }
 
 impl SearchParams {
@@ -179,6 +190,17 @@ impl SearchParams {
                 query.push("types", Some(&comics.join(",")));
             }
         }
+        // Included tags are ANDed; "any" selections need local filtering.
+        let mut included = self.tags.iter().map(String::as_str).collect::<Vec<_>>();
+        if !self.any_genre || self.genres.len() == 1 {
+            included.extend(self.genres.iter().map(String::as_str));
+        }
+        if let [demographic] = self.demographics.as_slice() {
+            included.push(demographic);
+        }
+        if !included.is_empty() {
+            query.push("includedTags", Some(&included.join(",")));
+        }
         let mut excluded = self
             .excluded_genres
             .iter()
@@ -221,7 +243,10 @@ impl SearchParams {
         if comics.len() == CONTENT_TYPES.len() - 1 {
             parts.push("medium:!=[`Novel`]".into());
         } else if !comics.is_empty() {
-            parts.push(format!("(medium:!=[`Novel`] && type:={})", list(&comics)));
+            parts.push(format!(
+                "(medium:!=[`Novel`] && type:={})",
+                list(&index_types(&comics))
+            ));
         }
         if novels {
             parts.push("medium:=[`Novel`]".into());
@@ -340,7 +365,10 @@ impl SearchParams {
             let field = SORTS.get(self.sort).copied().unwrap_or(SORTS[POPULARITY]);
             format!("{field}:{}", if self.ascending { "asc" } else { "desc" })
         };
-        query.push("sort_by", Some(&sort));
+        // Text searches default to relevance, as on the site.
+        if self.query.is_none() || self.sort != POPULARITY || self.ascending {
+            query.push("sort_by", Some(&sort));
+        }
         format!("{BASE_URL}/collections/manga/documents/search?{query}")
     }
 
@@ -348,13 +376,18 @@ impl SearchParams {
         if self.matches_nothing() {
             return Ok(MangaPageResult::default());
         }
-        let feed = self
-            .sort
-            .checked_sub(SORTS.len())
-            .and_then(|index| FEEDS.get(index));
+        let timeframe = self.timeframe.as_deref().unwrap_or(ALL_TIME);
+        // The index only ranks popularity over all time.
+        let feed = if self.sort == POPULARITY && self.query.is_none() && timeframe != ALL_TIME {
+            Some(RANKED[0])
+        } else {
+            self.sort
+                .checked_sub(SORTS.len())
+                .and_then(|index| FEEDS.get(index).copied())
+        };
         if let Some(id) = feed {
             let response: FeedResponse =
-                get(&self.feed_url(id, page, RANKED.contains(id).then_some("all"))?)?;
+                get(&self.feed_url(id, page, RANKED.contains(&id).then_some(timeframe))?)?;
             let has_next_page = response.items.len() as i32 == FEED_PAGE_SIZE;
             if response.items.is_empty() {
                 return Ok(MangaPageResult::default());
