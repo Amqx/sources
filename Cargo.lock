@@ -127,6 +127,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "asterscans"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "aidoku-test",
+ "mangathemesia",
+]
+
+[[package]]
 name = "asurascans"
 version = "0.1.0"
 dependencies = [
